@@ -134,9 +134,9 @@ app.post('/api/appointments', async (req, res) => {
 
     transporter.sendMail(mailOptions, (error, info) => {
       if (error) {
-        console.error('Error sending email to admin:', error);
+        console.error('Error sending email to admin:', JSON.stringify(error, null, 2));
       } else {
-        console.log('Email sent to admin: ' + info.response);
+        console.log('Email sent to admin:', JSON.stringify(info, null, 2));
       }
     });
 
@@ -180,9 +180,9 @@ app.post('/api/appointments', async (req, res) => {
 
     transporter.sendMail(userMailOptions, (error, info) => {
       if (error) {
-        console.error('Error sending confirmation email to user:', error);
+        console.error('Error sending confirmation email to user:', JSON.stringify(error, null, 2));
       } else {
-        console.log('Confirmation email sent to user: ' + info.response);
+        console.log('Confirmation email sent to user:', JSON.stringify(info, null, 2));
       }
     });
 
